@@ -40,6 +40,7 @@ namespace Bookl_Manager_System.Services
             {
                 var blog = await context.Books.SingleOrDefaultAsync(b => b.Id == id);
                 context.Books.Remove(blog);
+                if (blog == null) return;
                 await context.SaveChangesAsync();
             }
         }
