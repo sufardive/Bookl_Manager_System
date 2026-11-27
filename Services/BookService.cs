@@ -45,15 +45,33 @@ namespace Bookl_Manager_System.Services
             }
         }
 
-        public async Task UpdateBook(int id,string name,double price)
+        public async Task<Result> UpdateBook(int id, string name, double price, int total)
         {
-            using (var context = new AppDbContext(_dbOptions))
+            try
             {
-                var blog = await context.Books.SingleOrDefaultAsync(b => b.Id == id);
-                if (blog == null) return;
-                blog.Title = name;
-                blog.Price = price;
-                await context.SaveChangesAsync();
+                using (var context = new AppDbContext(_dbOptions))
+                {
+                    var blog = await context.Books.SingleOrDefaultAsync(b => b.Id == id);
+                    if (blog == null) return Result.Rejected;
+                    var bookTotal = blog.TotalStock;
+                    var bookAvail = blog.AvailableStock;
+                    //获得借出数量
+                    var bookBorrow = bookTotal - bookAvail;
+                    if (total < bookBorrow)
+                    {
+                        return Result.Rejected;
+                    }
+                    bookTotal = total - bookTotal;
+                    blog.Title = name;
+                    blog.Price = price;
+                    blog.TotalStock = total;
+                    blog.AvailableStock = bookAvail + bookTotal;
+                    await context.SaveChangesAsync();
+                    return Result.Success;
+                }
+            }
+            catch (Exception ex) { 
+            return Result.Failed;
             }
         }
 

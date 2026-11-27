@@ -1,16 +1,16 @@
-Ôªønamespace Bookl_Manager_System
+namespace Bookl_Manager_System
 {
     partial class MainForm
     {
         /// <summary>
-        /// ÂøÖÈúÄÁöÑËÆæËÆ°Âô®ÂèòÈáè„ÄÇ
+        /// ±ÿ–Ëµƒ…Ëº∆∆˜±‰¡ø°£
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
         /// <summary>
-        /// Ê∏ÖÁêÜÊâÄÊúâÊ≠£Âú®‰ΩøÁî®ÁöÑËµÑÊ∫ê„ÄÇ
+        /// «Â¿ÌÀ˘”–’˝‘⁄ π”√µƒ◊ ‘¥°£
         /// </summary>
-        /// <param name="disposing">Â¶ÇÊûúÂ∫îÈáäÊîæÊâòÁÆ°ËµÑÊ∫êÔºå‰∏∫ trueÔºõÂê¶Âàô‰∏∫ false„ÄÇ</param>
+        /// <param name="disposing">»Áπ˚”¶ Õ∑≈Õ–π‹◊ ‘¥£¨Œ™ true£ª∑Ò‘ÚŒ™ false°£</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,153 +20,181 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Á™ó‰ΩìËÆæËÆ°Âô®ÁîüÊàêÁöÑ‰ª£Á†Å
+        #region Windows ¥∞ÃÂ…Ëº∆∆˜…˙≥…µƒ¥˙¬Î
 
         /// <summary>
-        /// ËÆæËÆ°Âô®ÊîØÊåÅÊâÄÈúÄÁöÑÊñπÊ≥ï - ‰∏çË¶Å‰øÆÊîπ
-        /// ‰ΩøÁî®‰ª£Á†ÅÁºñËæëÂô®‰øÆÊîπÊ≠§ÊñπÊ≥ïÁöÑÂÜÖÂÆπ„ÄÇ
+        /// …Ëº∆∆˜÷ß≥÷À˘–Ëµƒ∑Ω∑® - ≤ª“™–ﬁ∏ƒ
+        ///  π”√¥˙¬Î±‡º≠∆˜–ﬁ∏ƒ¥À∑Ω∑®µƒƒ⁄»›°£
         /// </summary>
         private void InitializeComponent()
         {
             dataGridView1 = new System.Windows.Forms.DataGridView();
-            BtnAddBook = new System.Windows.Forms.Button();
             boxTitle = new System.Windows.Forms.TextBox();
             boxPrice = new System.Windows.Forms.TextBox();
-            BtnRemoveBook = new System.Windows.Forms.Button();
+            BtnAddBook = new System.Windows.Forms.Button();
             BtnUpdateBook = new System.Windows.Forms.Button();
+            BtnRemoveBook = new System.Windows.Forms.Button();
             boxSearch = new System.Windows.Forms.TextBox();
             BtnSearchBook = new System.Windows.Forms.Button();
             BtnTCPConect = new System.Windows.Forms.Button();
+            numTotalStock = new System.Windows.Forms.NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numTotalStock).BeginInit();
             SuspendLayout();
             // 
             // dataGridView1
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new System.Drawing.Point(388, 176);
-            dataGridView1.Margin = new System.Windows.Forms.Padding(4);
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
+            dataGridView1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.BackgroundColor = System.Drawing.SystemColors.Window;
+            dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dataGridView1.Location = new System.Drawing.Point(316, 24);
+            dataGridView1.Margin = new System.Windows.Forms.Padding(0);
+            dataGridView1.MultiSelect = false;
             dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowTemplate.Height = 23;
-            dataGridView1.Size = new System.Drawing.Size(280, 212);
-            dataGridView1.TabIndex = 0;
-            // 
-            // BtnAddBook
-            // 
-            BtnAddBook.ImageAlign = System.Drawing.ContentAlignment.BottomLeft;
-            BtnAddBook.Location = new System.Drawing.Point(264, 238);
-            BtnAddBook.Margin = new System.Windows.Forms.Padding(4);
-            BtnAddBook.Name = "BtnAddBook";
-            BtnAddBook.Size = new System.Drawing.Size(88, 33);
-            BtnAddBook.TabIndex = 2;
-            BtnAddBook.Text = "AddBook";
-            BtnAddBook.UseVisualStyleBackColor = true;
-            BtnAddBook.Click += BtnAddBook_Click;
+            dataGridView1.ReadOnly = true;
+            dataGridView1.RowHeadersVisible = false;
+            dataGridView1.RowTemplate.Height = 30;
+            dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            dataGridView1.Size = new System.Drawing.Size(760, 652);
+            dataGridView1.TabIndex = 8;
             // 
             // boxTitle
             // 
-            boxTitle.Location = new System.Drawing.Point(264, 176);
-            boxTitle.Margin = new System.Windows.Forms.Padding(4);
+            boxTitle.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+            boxTitle.Location = new System.Drawing.Point(24, 24);
+            boxTitle.Margin = new System.Windows.Forms.Padding(0);
             boxTitle.Name = "boxTitle";
-            boxTitle.Size = new System.Drawing.Size(116, 23);
-            boxTitle.TabIndex = 3;
-            boxTitle.Text = "Title";
+            boxTitle.PlaceholderText = " È√˚";
+            boxTitle.Size = new System.Drawing.Size(260, 23);
+            boxTitle.TabIndex = 0;
             // 
             // boxPrice
             // 
-            boxPrice.Location = new System.Drawing.Point(264, 207);
-            boxPrice.Margin = new System.Windows.Forms.Padding(4);
+            boxPrice.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+            boxPrice.Location = new System.Drawing.Point(24, 64);
+            boxPrice.Margin = new System.Windows.Forms.Padding(0);
             boxPrice.Name = "boxPrice";
-            boxPrice.Size = new System.Drawing.Size(116, 23);
-            boxPrice.TabIndex = 4;
-            boxPrice.Text = "Price";
+            boxPrice.PlaceholderText = "º€∏Ò";
+            boxPrice.Size = new System.Drawing.Size(260, 23);
+            boxPrice.TabIndex = 1;
             // 
-            // BtnRemoveBook
+            // BtnAddBook
             // 
-            BtnRemoveBook.Location = new System.Drawing.Point(388, 396);
-            BtnRemoveBook.Margin = new System.Windows.Forms.Padding(4);
-            BtnRemoveBook.Name = "BtnRemoveBook";
-            BtnRemoveBook.Size = new System.Drawing.Size(88, 27);
-            BtnRemoveBook.TabIndex = 5;
-            BtnRemoveBook.Text = "RemoveBook";
-            BtnRemoveBook.UseVisualStyleBackColor = true;
-            BtnRemoveBook.Click += BtnDeleteBook_Click;
+            BtnAddBook.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+            BtnAddBook.Location = new System.Drawing.Point(24, 106);
+            BtnAddBook.Margin = new System.Windows.Forms.Padding(0);
+            BtnAddBook.Name = "BtnAddBook";
+            BtnAddBook.Size = new System.Drawing.Size(124, 36);
+            BtnAddBook.TabIndex = 2;
+            BtnAddBook.Text = "ÃÌº”Õº È";
+            BtnAddBook.UseVisualStyleBackColor = true;
+            BtnAddBook.Click += BtnAddBook_Click;
             // 
             // BtnUpdateBook
             // 
-            BtnUpdateBook.Location = new System.Drawing.Point(264, 279);
-            BtnUpdateBook.Margin = new System.Windows.Forms.Padding(4);
+            BtnUpdateBook.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+            BtnUpdateBook.Location = new System.Drawing.Point(160, 106);
+            BtnUpdateBook.Margin = new System.Windows.Forms.Padding(0);
             BtnUpdateBook.Name = "BtnUpdateBook";
-            BtnUpdateBook.Size = new System.Drawing.Size(88, 33);
-            BtnUpdateBook.TabIndex = 6;
-            BtnUpdateBook.Text = "UpdateBook";
+            BtnUpdateBook.Size = new System.Drawing.Size(124, 36);
+            BtnUpdateBook.TabIndex = 3;
+            BtnUpdateBook.Text = "∏¸–¬Õº È";
             BtnUpdateBook.UseVisualStyleBackColor = true;
             BtnUpdateBook.Click += BtnUpdateBook_Click;
             // 
+            // BtnRemoveBook
+            // 
+            BtnRemoveBook.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+            BtnRemoveBook.Location = new System.Drawing.Point(24, 152);
+            BtnRemoveBook.Margin = new System.Windows.Forms.Padding(0);
+            BtnRemoveBook.Name = "BtnRemoveBook";
+            BtnRemoveBook.Size = new System.Drawing.Size(260, 36);
+            BtnRemoveBook.TabIndex = 4;
+            BtnRemoveBook.Text = "…æ≥˝—°÷–Õº È";
+            BtnRemoveBook.UseVisualStyleBackColor = true;
+            BtnRemoveBook.Click += BtnDeleteBook_Click;
+            // 
             // boxSearch
             // 
-            boxSearch.Location = new System.Drawing.Point(264, 324);
-            boxSearch.Margin = new System.Windows.Forms.Padding(4);
+            boxSearch.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+            boxSearch.Location = new System.Drawing.Point(24, 202);
+            boxSearch.Margin = new System.Windows.Forms.Padding(0);
             boxSearch.Name = "boxSearch";
-            boxSearch.Size = new System.Drawing.Size(116, 23);
-            boxSearch.TabIndex = 7;
-            boxSearch.Text = "Search";
+            boxSearch.PlaceholderText = "∞¥Õº È±‡∫≈À—À˜";
+            boxSearch.Size = new System.Drawing.Size(172, 23);
+            boxSearch.TabIndex = 5;
             // 
             // BtnSearchBook
             // 
-            BtnSearchBook.Location = new System.Drawing.Point(264, 355);
-            BtnSearchBook.Margin = new System.Windows.Forms.Padding(4);
+            BtnSearchBook.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+            BtnSearchBook.Location = new System.Drawing.Point(204, 202);
+            BtnSearchBook.Margin = new System.Windows.Forms.Padding(0);
             BtnSearchBook.Name = "BtnSearchBook";
-            BtnSearchBook.Size = new System.Drawing.Size(88, 33);
-            BtnSearchBook.TabIndex = 8;
-            BtnSearchBook.Text = "SearchBook";
+            BtnSearchBook.Size = new System.Drawing.Size(80, 30);
+            BtnSearchBook.TabIndex = 6;
+            BtnSearchBook.Text = "À—À˜";
             BtnSearchBook.UseVisualStyleBackColor = true;
             BtnSearchBook.Click += BtnSearchBook_Click;
             // 
             // BtnTCPConect
             // 
-            BtnTCPConect.Location = new System.Drawing.Point(676, 176);
-            BtnTCPConect.Margin = new System.Windows.Forms.Padding(4);
+            BtnTCPConect.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+            BtnTCPConect.Location = new System.Drawing.Point(24, 244);
+            BtnTCPConect.Margin = new System.Windows.Forms.Padding(0);
             BtnTCPConect.Name = "BtnTCPConect";
-            BtnTCPConect.Size = new System.Drawing.Size(117, 33);
-            BtnTCPConect.TabIndex = 9;
-            BtnTCPConect.Text = "TCPConect";
+            BtnTCPConect.Size = new System.Drawing.Size(260, 36);
+            BtnTCPConect.TabIndex = 7;
+            BtnTCPConect.Text = "∆Ù∂ØTCP¡¨Ω”";
             BtnTCPConect.UseVisualStyleBackColor = true;
             BtnTCPConect.Click += BtnTCPConect_Click;
             // 
-            // Form1
+            // numTotalStock
+            // 
+            numTotalStock.Location = new System.Drawing.Point(24, 293);
+            numTotalStock.Name = "numTotalStock";
+            numTotalStock.Size = new System.Drawing.Size(120, 23);
+            numTotalStock.TabIndex = 9;
+            // 
+            // MainForm
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(1018, 700);
+            ClientSize = new System.Drawing.Size(1100, 700);
+            Controls.Add(numTotalStock);
+            Controls.Add(dataGridView1);
             Controls.Add(BtnTCPConect);
             Controls.Add(BtnSearchBook);
             Controls.Add(boxSearch);
-            Controls.Add(BtnUpdateBook);
             Controls.Add(BtnRemoveBook);
+            Controls.Add(BtnUpdateBook);
+            Controls.Add(BtnAddBook);
             Controls.Add(boxPrice);
             Controls.Add(boxTitle);
-            Controls.Add(BtnAddBook);
-            Controls.Add(dataGridView1);
-            Margin = new System.Windows.Forms.Padding(4);
-            Name = "Form1";
-            Text = "X";
+            Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
+            MinimumSize = new System.Drawing.Size(980, 640);
+            Name = "MainForm";
+            StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            Text = "Õº Èπ‹¿ÌœµÕ≥";
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numTotalStock).EndInit();
             ResumeLayout(false);
             PerformLayout();
-
         }
 
         #endregion
 
         private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.Button BtnAddBook;
         private System.Windows.Forms.TextBox boxTitle;
         private System.Windows.Forms.TextBox boxPrice;
-        private System.Windows.Forms.Button BtnRemoveBook;
+        private System.Windows.Forms.Button BtnAddBook;
         private System.Windows.Forms.Button BtnUpdateBook;
+        private System.Windows.Forms.Button BtnRemoveBook;
         private System.Windows.Forms.TextBox boxSearch;
         private System.Windows.Forms.Button BtnSearchBook;
         private System.Windows.Forms.Button BtnTCPConect;
+        private System.Windows.Forms.NumericUpDown numTotalStock;
     }
 }
-

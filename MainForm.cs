@@ -51,14 +51,17 @@ namespace Bookl_Manager_System
             if (boxTitle.Text == "" || boxPrice.Text == "") return;
             book.Title = boxTitle.Text;
             book.Price = Convert.ToDouble(boxPrice.Text);
+            book.TotalStock = Convert.ToInt32(numTotalStock.Value);
+            book.AvailableStock = book.TotalStock;
             await bookService.AddBook(book);
             await RefreshDataGridView();
         }
 
-        public void TcpClientService_BookReceived(string title, double price) {
-            BeginInvoke(new Action(async() =>
-            { 
-              var book = new Books{ Title = title, Price = price };
+        public void TcpClientService_BookReceived(string title, double price)
+        {
+            BeginInvoke(new Action(async () =>
+            {
+                var book = new Books { Title = title, Price = price };
                 await bookService.AddBook(book);
                 await RefreshDataGridView();
             }));
@@ -66,7 +69,7 @@ namespace Bookl_Manager_System
 
         private async void BtnDeleteBook_Click(object sender, EventArgs e)
         {
-            List<Books> Books =await bookService.GetBooks();
+            List<Books> Books = await bookService.GetBooks();
             if (Books.Count == 0) return;
             var book = dataGridView1.CurrentRow.DataBoundItem as Books;
             int id = book.Id;
@@ -76,15 +79,21 @@ namespace Bookl_Manager_System
 
         private async void BtnUpdateBook_Click(object sender, EventArgs e)
         {
-            if (boxTitle.Text == "" || boxPrice.Text == "") return;
+            if (boxTitle.Text == "" || boxPrice.Text == "");
             if (!double.TryParse(boxPrice.Text, out double price))
             {
                 MessageBox.Show("you input a eroor number");
                 return;
             }
+            var total = Convert.ToInt32(numTotalStock.Value);
             var title = boxTitle.Text;
             var book = dataGridView1.CurrentRow.DataBoundItem as Books; ;
-            await bookService.UpdateBook(book.Id, title, price);
+            var update = await bookService.UpdateBook(book.Id, title, price, total);
+            if(update == Result.Rejected)
+            {
+                MessageBox.Show($"Update book failed: {update}");
+                return;
+            }
             await RefreshDataGridView();
         }
 
@@ -125,5 +134,7 @@ namespace Bookl_Manager_System
 
             }
         }
+
+
     }
 }

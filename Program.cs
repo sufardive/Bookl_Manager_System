@@ -13,7 +13,7 @@ namespace Bookl_Manager_System
         /// </summary>
         [STAThread]
         static void Main()
-        {
+         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             string dbPath = Path.Combine(Path.GetDirectoryName(typeof(AppDbContext).Assembly.Location), "library.db");
